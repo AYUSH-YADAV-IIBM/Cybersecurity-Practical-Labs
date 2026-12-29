@@ -1,19 +1,37 @@
-# Lab Evidence
+# Practical Evidence — DVWA Security Lab
 
-The companion redacted evidence pack contains nine screenshots from the local DVWA practice environment.
+This folder documents hands-on exercises completed in an isolated Kali Linux / VirtualBox environment using Damn Vulnerable Web Application (DVWA).
 
-| File | Evidence |
-|---|---|
-| 01-stored-xss-input.jpg | Stored XSS test input |
-| 02-stored-xss-alert.jpg | Browser alert confirming stored script execution |
-| 03-stored-xss-cookie-proof-redacted.jpg | Cookie-access demonstration; session identifier redacted |
-| 04-sqlmap-injection-detection.jpg | SQLMap injection detection |
-| 05-sqlmap-table-enumeration-attempt.jpg | Table enumeration attempt |
-| 06-sqlmap-injection-techniques.jpg | Detected injection techniques |
-| 07-sqlmap-dvwa-table-list.jpg | DVWA table enumeration |
-| 08-sqlmap-table-list-detail.jpg | Table list detail |
-| 09-sqlmap-user-table-redacted.jpg | User-table enumeration; hashes and user records redacted |
+## Evidence status
 
-**Privacy:** Session identifiers, password hashes, and account records have been masked. Raw database dumps and credentials are not included.
+The practical screenshots are prepared locally, but the binary image files have not yet been committed to this repository. They are being checked for exposed session values and account data before publication.
 
-> These exercises were performed in a private, intentionally vulnerable lab. Only test systems with explicit authorization.
+## Exercises documented
+
+| No. | Exercise | What it demonstrates |
+|---|---|---|
+| 01 | Stored Cross-Site Scripting (XSS) | Unsafe handling of stored user input and browser-side script execution |
+| 02 | XSS execution result | The impact of stored script injection in the intentionally vulnerable lab |
+| 03 | Cookie-access demonstration | Why session cookies must be protected from script access |
+| 04 | SQL injection detection | Identification of unsafe database query behavior |
+| 05 | Enumeration workflow | A lab-only enumeration attempt and command correction |
+| 06 | Injection technique analysis | Different SQL injection detection techniques reported by the tool |
+| 07 | DVWA table enumeration | Discovery of database tables in the test database |
+| 08 | Table listing review | Confirmation of the lab database structure |
+| 09 | User-table exposure review | Demonstration of the risk of exposing account records |
+
+## Privacy and safety
+
+- Never publish live session cookies, session identifiers, credentials, password hashes, or personal account records.
+- The final public screenshots must have sensitive values fully obscured, not merely labelled as redacted.
+- No raw database dump, cookie values, credentials, or SQLMap output files belong in this repository.
+- All testing shown here is restricted to the intentionally vulnerable local DVWA lab. Do not test systems without explicit authorization.
+
+## Defensive lessons
+
+- Use context-aware output encoding and validate untrusted input.
+- Use parameterized queries / prepared statements.
+- Apply least-privilege database permissions.
+- Avoid exposing database errors and schema details.
+- Store passwords with modern password hashing such as Argon2id or bcrypt.
+- Set secure cookie attributes and protect session tokens from script access.
