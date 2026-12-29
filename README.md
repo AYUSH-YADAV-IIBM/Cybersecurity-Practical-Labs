@@ -8,7 +8,7 @@
 
 </div>
 
-> A learning portfolio documenting web security exercises performed against an intentionally vulnerable DVWA instance in a private, isolated VirtualBox lab. Testing is limited to systems for which explicit authorization has been granted.
+A practical learning portfolio documenting web application security exercises performed against an intentionally vulnerable DVWA instance in a private VirtualBox lab. Testing is limited to systems for which explicit authorization has been granted.
 
 ## Lab Environment
 
@@ -29,6 +29,10 @@
 | 03 | [Database Enumeration](03-Database-Enumeration/README.md) | Understanding database and schema exposure |
 | 04 | [User Table Security Review](04-Security-Analysis/README.md) | Risks of exposing account records and password hashes |
 
+## Evidence
+
+The [evidence index](evidence/README.md) describes the nine practical screenshots and the privacy review applied before publication. Session identifiers, password hashes, and account records must remain redacted.
+
 ## Key Defensive Takeaways
 
 - Apply context-aware output encoding and sanitize permitted rich text.
@@ -38,22 +42,16 @@
 - Store passwords using modern password hashing such as Argon2id or bcrypt.
 - Keep session cookies, credentials, password hashes, and personal data out of public repositories.
 
-## Evidence & Privacy
-
-The original lab photos included session identifiers, password-hash values, user records, and internal lab details. Those raw images are intentionally **not included** in this public repository. Only reviewed, redacted screenshots should be added.
-
 ## Repository Structure
 
 ```text
 Cybersecurity-Practical-Labs/
 ├── README.md
 ├── 01-Stored-XSS/
-│   └── README.md
 ├── 02-SQL-Injection/
-│   └── README.md
 ├── 03-Database-Enumeration/
-│   └── README.md
-└── 04-Security-Analysis/
+├── 04-Security-Analysis/
+└── evidence/
     └── README.md
 ```
 
