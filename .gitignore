@@ -1,0 +1,14 @@
+# Sensitive lab artifacts — never commit these
+*.har
+*.pcap
+*.sql
+*.csv
+*.dump
+*.log
+.env
+.env.*
+cookies.txt
+*session*
+*credentials*
+*password*
+*hashes*
